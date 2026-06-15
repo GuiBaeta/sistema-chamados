@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::content}, 'Chamados')}">
+<head><title>Chamados</title></head>
+<body>
+<th:block th:fragment="content">
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Chamados</h1>
+        <p class="page-sub">Acompanhe e gerencie todos os chamados internos</p>
+    </div>
+    <a th:href="@{/chamados/novo}" class="btn btn-primary">+ Novo Chamado</a>
+</div>
+
+<!-- Filtros -->
+<form th:action="@{/chamados}" method="get" class="filtros-card">
+    <div class="filtros-grid">
+        <div class="form-group">
+            <label class="form-label">Buscar</label>
+            <input type="text" name="busca" class="form-control" placeholder="Título ou descrição..."
+                   th:value="${filtroBusca}"/>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-control">
+                <option value="">Todos</option>
+                <option th:each="s : ${statusList}"
+                        th:value="${s.name()}"
+                        th:text="${s.label}"
+                        th:selected="${s.name() == filtroStatus}"></option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Prioridade</label>
+            <select name="prioridade" class="form-control">
+                <option value="">Todas</option>
+                <option th:each="p : ${prioridadeList}"
+                        th:value="${p.name()}"
+                        th:text="${p.label}"
+                        th:selected="${p.name() == filtroPrioridade}"></option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Responsável</label>
+            <select name="responsavelId" class="form-control">
+                <option value="">Todos</option>
+                <option th:each="r : ${responsaveis}"
+                        th:value="${r.id}"
+                        th:text="${r.nome}"
+                        th:selected="${r.id == filtroResponsavelId}"></option>
+            </select>
+        </div>
+    </div>
+    <div class="filtros-actions">
+        <button type="submit" class="btn btn-secondary">Filtrar</button>
+        <a th:href="@{/chamados}" class="btn btn-ghost">Limpar</a>
+    </div>
+</form>
+
+<!-- Tabela -->
+<div class="card">
+    <div th:if="${chamados.empty}" class="empty-state">
+        <div class="empty-icon">📭</div>
+        <p class="empty-title">Nenhum chamado encontrado</p>
+        <p class="empty-sub">Tente ajustar os filtros ou <a th:href="@{/chamados/novo}">abra um novo chamado</a>.</p>
+    </div>
+
+    <table th:unless="${chamados.empty}" class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Título</th>
+                <th>Prioridade</th>
+                <th>Status</th>
+                <th>Responsável</th>
+                <th>Abertura</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${chamados}">
+                <td class="td-id" th:text="${c.id}"></td>
+                <td>
+                    <a th:href="@{/chamados/{id}(id=${c.id})}" class="link-titulo" th:text="${c.titulo}"></a>
+                    <div th:if="${c.solicitante}" class="td-sub" th:text="'Solicitante: ' + ${c.solicitante}"></div>
+                </td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${c.prioridade.name() == 'ALTA' ? ' badge-alta' : (c.prioridade.name() == 'MEDIA' ? ' badge-media' : ' badge-baixa')}"
+                          th:text="${c.prioridade.label}"></span>
+                </td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${c.status.name() == 'ABERTO' ? ' badge-aberto' : (c.status.name() == 'EM_ANDAMENTO' ? ' badge-andamento' : (c.status.name() == 'RESOLVIDO' ? ' badge-resolvido' : ' badge-fechado'))}"
+                          th:text="${c.status.label}"></span>
+                </td>
+                <td th:text="${c.responsavel != null ? c.responsavel.nome : '—'}"></td>
+                <td class="td-data" th:text="${#temporals.format(c.dataAbertura, 'dd/MM/yy HH:mm')}"></td>
+                <td class="td-acoes">
+                    <a th:href="@{/chamados/{id}(id=${c.id})}" class="btn-icon" title="Ver">👁</a>
+                    <a th:href="@{/chamados/{id}/editar(id=${c.id})}" class="btn-icon" title="Editar">✏️</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="stats-bar" th:unless="${chamados.empty}">
+    <span th:text="${chamados.size()} + ' chamado(s) encontrado(s)'"></span>
+</div>
+
+</th:block>
+</body>
+</html>

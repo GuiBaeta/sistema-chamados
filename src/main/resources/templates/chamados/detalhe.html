@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::content}, 'Detalhes do Chamado')}">
+
+<head>
+    <title>Detalhes</title>
+</head>
+
+<body>
+
+<th:block th:fragment="content">
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">
+            Chamado #<span th:text="${chamado.id}"></span>
+        </h1>
+
+        <p class="page-sub">
+            Visualização dos dados do chamado
+        </p>
+    </div>
+
+    <a th:href="@{/chamados}" class="btn btn-ghost">
+        ← Voltar
+    </a>
+</div>
+
+
+<div class="card">
+
+    <h2 th:text="${chamado.titulo}"></h2>
+
+
+    <div class="detail-grid">
+
+        <div>
+            <strong>Status</strong>
+            <p th:text="${chamado.status.label}"></p>
+        </div>
+
+
+        <div>
+            <strong>Prioridade</strong>
+            <p th:text="${chamado.prioridade.label}"></p>
+        </div>
+
+
+        <div>
+            <strong>Responsável</strong>
+            <p th:text="${chamado.responsavel != null ? chamado.responsavel.nome : 'Não atribuído'}"></p>
+        </div>
+
+
+        <div>
+            <strong>Solicitante</strong>
+            <p th:text="${chamado.solicitante}"></p>
+        </div>
+
+
+        <div>
+            <strong>Data de abertura</strong>
+
+            <p th:text="${#temporals.format(chamado.dataAbertura, 'dd/MM/yyyy HH:mm')}"></p>
+        </div>
+
+    </div>
+
+
+    <hr>
+
+
+    <h3>Descrição</h3>
+
+    <p th:text="${chamado.descricao}">
+    </p>
+
+
+    <div class="form-actions">
+
+        <a th:href="@{/chamados/{id}/editar(id=${chamado.id})}"
+           class="btn btn-primary">
+            Editar
+        </a>
+
+
+        <form th:action="@{/chamados/{id}/deletar(id=${chamado.id})}"
+              method="post">
+
+            <button class="btn btn-danger">
+                Excluir
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+</th:block>
+
+
+</body>
+
+</html>

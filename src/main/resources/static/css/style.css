@@ -1,0 +1,200 @@
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0;
+    background: #f5f6fa;
+    color: #333;
+}
+
+
+.navbar {
+
+    background: #1f2937;
+    color: white;
+
+    padding: 15px 40px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+
+.nav-link {
+
+    color:white;
+    text-decoration:none;
+
+    margin-left:20px;
+
+}
+
+
+.main-content {
+
+    max-width:1200px;
+    margin:30px auto;
+}
+
+
+.page-header {
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+
+.page-title {
+
+    margin:0;
+
+}
+
+
+.card {
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:10px;
+
+    box-shadow:0 2px 10px #ddd;
+
+}
+
+
+.btn {
+
+    padding:10px 16px;
+
+    border-radius:6px;
+
+    text-decoration:none;
+
+    border:none;
+
+    cursor:pointer;
+
+}
+
+
+.btn-primary {
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+.btn-danger {
+
+    background:#dc2626;
+
+    color:white;
+
+}
+
+
+.btn-ghost {
+
+    background:#e5e7eb;
+
+    color:#111;
+
+}
+
+
+.table {
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+
+.table th,
+.table td {
+
+    padding:12px;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+
+.badge {
+
+    padding:5px 10px;
+
+    border-radius:15px;
+
+    font-size:12px;
+
+}
+
+
+.badge-alta {
+
+    background:#fee2e2;
+
+}
+
+
+.badge-media {
+
+    background:#fef3c7;
+
+}
+
+
+.badge-baixa {
+
+    background:#dcfce7;
+
+}
+
+
+.form-control {
+
+    width:100%;
+
+    padding:10px;
+
+    margin-top:5px;
+
+}
+
+
+.form-group {
+
+    margin-bottom:15px;
+
+}
+
+
+.detail-grid {
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+
+}
+
+
+.footer {
+
+    text-align:center;
+
+    margin-top:40px;
+
+    padding:20px;
+
+}

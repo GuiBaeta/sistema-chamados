@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::content}, ${chamado != null ? 'Editar Chamado #' + chamado.id : 'Novo Chamado'})}">
+<head><title>Chamado</title></head>
+<body>
+<th:block th:fragment="content">
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title" th:text="${chamado != null ? 'Editar Chamado #' + chamado.id : 'Novo Chamado'}">Chamado</h1>
+        <p class="page-sub" th:text="${chamado != null ? 'Altere os dados abaixo e salve.' : 'Preencha os dados para abrir um novo chamado.'}"></p>
+    </div>
+    <a th:href="@{/chamados}" class="btn btn-ghost">← Voltar</a>
+</div>
+
+<div class="card form-card">
+    <form th:action="${chamado != null ? '/chamados/' + chamado.id + '/editar' : '/chamados/novo'}"
+          th:object="${chamadoDTO}"
+          method="post"
+          id="formChamado">
+
+        <!-- Erros globais -->
+        <div th:if="${#fields.hasErrors('*')}" class="alert alert-erro">
+            Verifique os campos destacados abaixo.
+        </div>
+
+        <div class="form-grid">
+            <!-- Título -->
+            <div class="form-group col-span-2">
+                <label class="form-label required">Título</label>
+                <input type="text" th:field="*{titulo}" class="form-control"
+                       th:classappend="${#fields.hasErrors('titulo')} ? ' input-error'"
+                       placeholder="Descreva brevemente o problema ou solicitação"/>
+                <span th:if="${#fields.hasErrors('titulo')}" class="form-error" th:errors="*{titulo}"></span>
+            </div>
+
+            <!-- Prioridade -->
+            <div class="form-group">
+                <label class="form-label required">Prioridade</label>
+                <select th:field="*{prioridade}" class="form-control"
+                        th:classappend="${#fields.hasErrors('prioridade')} ? ' input-error'">
+                    <option value="">Selecione...</option>
+                    <option th:each="p : ${prioridadeList}" th:value="${p.name()}" th:text="${p.label}"></option>
+                </select>
+                <span th:if="${#fields.hasErrors('prioridade')}" class="form-error" th:errors="*{prioridade}"></span>
+            </div>
+
+            <!-- Status (somente na edição) -->
+            <div class="form-group" th:if="${chamado != null}">
+                <label class="form-label">Status</label>
+                <select th:field="*{status}" class="form-control">
+                    <option th:each="s : ${statusList}" th:value="${s.name()}" th:text="${s.label}"></option>
+                </select>
+            </div>
+
+            <!-- Solicitante -->
+            <div class="form-group">
+                <label class="form-label">Solicitante</label>
+                <input type="text" th:field="*{solicitante}" class="form-control"
+                       placeholder="Nome de quem solicitou"/>
+            </div>
+
+            <!-- Responsável -->
+            <div class="form-group">
+                <label class="form-label">Responsável pelo Atendimento</label>
+
+                <div class="responsavel-options">
+                    <label class="radio-option" id="lbl-auto">
+                        <input type="radio" name="modoAtribuicao" value="auto" id="radio-auto"/>
+                        <span>⚡ Atribuir automaticamente</span>
+                        <small>Sistema escolhe o menos ocupado</small>
+                    </label>
+                    <label class="radio-option" id="lbl-manual">
+                        <input type="radio" name="modoAtribuicao" value="manual" id="radio-manual" checked/>
+                        <span>👤 Escolher manualmente</span>
+                        <small>Selecione o responsável</small>
+                    </label>
+                </div>
+
+                <div id="select-responsavel" style="margin-top:0.75rem;">
+                    <select th:field="*{responsavelId}" class="form-control" id="responsavelSelect">
+                        <option value="">Sem responsável</option>
+                        <option th:each="r : ${responsaveis}"
+                                th:value="${r.id}"
+                                th:text="${r.nome} + ' (' + ${r.chamadosEmAbertoCount} + ' em aberto)'">
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Campo oculto para auto-atribuição -->
+                <input type="hidden" th:field="*{autoAtribuir}" id="autoAtribuirField"/>
+            </div>
+
+            <!-- Descrição -->
+            <div class="form-group col-span-2">
+                <label class="form-label">Descrição detalhada</label>
+                <textarea th:field="*{descricao}" class="form-control" rows="5"
+                          placeholder="Descreva o problema com o máximo de detalhes possível..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a th:href="@{/chamados}" class="btn btn-ghost">Cancelar</a>
+            <button type="submit" class="btn btn-primary"
+                    th:text="${chamado != null ? 'Salvar Alterações' : 'Abrir Chamado'}">Salvar</button>
+        </div>
+    </form>
+</div>
+
+</th:block>
+</body>
+</html>
